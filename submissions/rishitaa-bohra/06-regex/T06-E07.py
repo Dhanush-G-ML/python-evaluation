@@ -1,6 +1,8 @@
 import re
 from collections import Counter
-
+from pathlib import Path
+ 
+BASE_DIR = Path(__file__).resolve().parents[3]
 
 LOG_PATTERN = re.compile(
     r'(?P<ip>\d{1,3}(?:\.\d{1,3}){3}) '
@@ -28,7 +30,7 @@ def parse_line(line):
 
 
 def main():
-    file_path = r"C:\Users\Rishitaa.Bohra\Downloads\Python Training -Interns\Python Training -Interns\06-regex\data\access.log"
+    file_path = BASE_DIR /"exercises/06-regex/data/access.log"
 
     parsed = []
     unparsed_lines = []
