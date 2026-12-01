@@ -1,5 +1,8 @@
 import logging
 import os
+from pathlib import Path
+ 
+BASE_DIR = Path(__file__).resolve().parents[3]
 
 def process_readings(lines, logger):
     values = []
@@ -48,19 +51,16 @@ def setup_logger():
     logger = logging.getLogger("readings")
     logger.setLevel(logging.DEBUG)
 
-    # Avoid duplicate handlers if script is rerun
     logger.handlers.clear()
 
     formatter = logging.Formatter(
         "%(levelname)s:%(name)s:%(message)s"
     )
 
-    # Console handler (INFO and above)
     console_handler = logging.StreamHandler()
     console_handler.setLevel(logging.INFO)
     console_handler.setFormatter(formatter)
 
-    # File handler (DEBUG and above)
     file_handler = logging.FileHandler(
         "output/readings.log",
         mode="w"
@@ -75,8 +75,8 @@ def setup_logger():
 
 def main():
     logger = setup_logger()
-
-    with open("data/readings.txt", "r") as f:
+    data_path = BASE_DIR / "exercises/04-exception-handling/data/readings.txt"
+    with open(data_path, "r") as f:
         lines = f.readlines()
 
     values = process_readings(lines, logger)
