@@ -1,6 +1,8 @@
 import re
 from collections import Counter
+from pathlib import Path
 
+BASE_DIR = Path(__file__).resolve().parents[3]
 
 EMAIL_PATTERN = re.compile(
     r'[A-Za-z0-9_.+-]+@(?:[A-Za-z0-9-]+\.)+[A-Za-z]{2,}'
@@ -22,7 +24,7 @@ def extract_emails(text):
 
 
 def main():
-    file_path = r"C:\Users\Rishitaa.Bohra\Downloads\Python Training -Interns\Python Training -Interns\06-regex\data\contacts.txt"
+    file_path = BASE_DIR /"exercises/06-regex/data/contacts.txt"
 
     valid = []
     invalid = []
