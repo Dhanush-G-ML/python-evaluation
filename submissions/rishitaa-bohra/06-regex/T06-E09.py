@@ -1,6 +1,8 @@
 import re
 from collections import Counter
-
+from pathlib import Path
+ 
+BASE_DIR = Path(__file__).resolve().parents[3]
 
 ENTRY_PATTERN = re.compile(
     r'(?P<date>\d{4}-\d{2}-\d{2}) '
@@ -98,7 +100,7 @@ def analyze_app_log(text):
 
 
 def main():
-    file_path = r"C:\Users\Rishitaa.Bohra\Downloads\Python Training -Interns\Python Training -Interns\06-regex\data\app.log"
+    file_path = BASE_DIR / "exercises/06-regex/data/app.log"
 
     with open(file_path, "r", encoding="utf-8") as file:
         text = file.read()
