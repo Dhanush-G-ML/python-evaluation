@@ -1,5 +1,7 @@
 import json
-
+from pathlib import Path
+ 
+BASE_DIR = Path(__file__).resolve().parents[3]
 
 def get_nested(data, path, default=None):
     current = data
@@ -11,8 +13,8 @@ def get_nested(data, path, default=None):
 
     return current
 
-
-with open("data/config.json", "r") as f:
+data_path= BASE_DIR / "exercises/05-json/data/config.json"
+with open(data_path, "r") as f:
     data = json.load(f)
 
 paths = [
