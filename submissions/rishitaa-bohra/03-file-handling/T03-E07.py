@@ -1,7 +1,7 @@
-
 from collections import deque, defaultdict
 from pathlib import Path
-
+ 
+BASE_DIR = Path(__file__).resolve().parents[3]
 
 def count_levels(path):
     counts = defaultdict(int)
@@ -41,7 +41,7 @@ def write_big_log(path, lines):
 
 
 # Main program
-src = r"C:\Users\Rishitaa.Bohra\Downloads\Python Training -Interns\Python Training -Interns\03-file-handling\data\server.log"
+src = BASE_DIR/"exercises/03-file-handling/data/server.log"
 
 for level, count in sorted(count_levels(src).items()):
     print(f"{level:<8}{count:>3}")
