@@ -1,6 +1,8 @@
 import json
 from copy import deepcopy
-
+from pathlib import Path
+ 
+BASE_DIR = Path(__file__).resolve().parents[3]
 
 def apply_discount(products, tag, percent):
     new_products = deepcopy(products)
@@ -13,8 +15,8 @@ def apply_discount(products, tag, percent):
 
     return new_products
 
-
-with open("data/products.json", "r") as f:
+data_path = BASE_DIR / "exercises/05-json/data/products.json"
+with open(data_path, "r") as f:
     shop_data = json.load(f)
 
 original_products = shop_data["products"]
