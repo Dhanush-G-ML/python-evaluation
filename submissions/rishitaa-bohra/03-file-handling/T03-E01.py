@@ -1,5 +1,5 @@
 
-path = r"C:\Users\Rishitaa.Bohra\Downloads\Python Training -Interns\Python Training -Interns\03-file-handling\data\notes.txt"
+path = BASE_DIR / "exercises/03-file-handling/data/notes.txt"
 
 with open(path, encoding="utf-8") as f:
     for num, line in enumerate(f, start=1):
