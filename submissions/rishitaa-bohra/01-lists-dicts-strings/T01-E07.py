@@ -37,7 +37,7 @@ def summarize(rows):
 
 
 def main():
-    with open("C:/Users/Rishitaa.Bohra/Downloads/Python Training -Interns/Python Training -Interns/01-lists-dicts-strings/data/employees.csv", newline="") as f:
+    with open(BASE_DIR / "exercises/01-lists-dicts-strings/data/employees.csv", newline="") as f:
         rows = list(csv.DictReader(f))
 
     summary = summarize(rows)
