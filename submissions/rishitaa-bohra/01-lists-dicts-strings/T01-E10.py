@@ -1,5 +1,7 @@
 from pathlib import Path
-
+ 
+BASE_DIR = Path(__file__).resolve().parents[3]
+ 
 
 def group_anagrams(words):
     groups = {}
