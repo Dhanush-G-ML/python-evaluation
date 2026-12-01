@@ -14,7 +14,7 @@ def group_by_length(words):
 
 
 def main():
-    words = Path("C:/Users/Rishitaa.Bohra/Downloads/Python Training -Interns/Python Training -Interns/01-lists-dicts-strings/data/words.txt").read_text().split()
+    words = Path(BASE_DIR/"exercises/01-lists-dicts-strings/data/words.txt").read_text().split()
 
     groups = group_by_length(words)
 
