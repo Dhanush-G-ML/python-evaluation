@@ -1,4 +1,6 @@
-
+from pathlib import Path
+ 
+BASE_DIR = Path(__file__).resolve().parents[3]
 path = BASE_DIR / "exercises/03-file-handling/data/notes.txt"
 
 with open(path, encoding="utf-8") as f:
