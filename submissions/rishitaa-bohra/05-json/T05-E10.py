@@ -1,6 +1,8 @@
 import copy
 import json
+from pathlib import Path
  
+BASE_DIR = Path(__file__).resolve().parents[3]
  
 def flatten(data, parent_key="", sep="."):
     items = {}
@@ -68,10 +70,12 @@ def deep_merge(base, override):
  
  
 def main():
-    with open("data/config.json", "r", encoding="utf-8") as f:
+    data_path = BASE_DIR / "exercises/05-json/data/config.json"
+    with open(data_path, "r", encoding="utf-8") as f:
         v1 = json.load(f)
- 
-    with open("data/config_v2.json", "r", encoding="utf-8") as f:
+     
+    data_path2 = BASE_DIR / "exercises/05-json/data/config_v2.json"
+    with open(data_path2, "r", encoding="utf-8") as f:
         v2 = json.load(f)
  
     v1_snapshot = copy.deepcopy(v1)
