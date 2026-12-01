@@ -1,7 +1,7 @@
-
 import csv
 from pathlib import Path
 
+BASE_DIR = Path(__file__).resolve().parents[3]
 
 def clean_name(name):
     return " ".join(name.split()).title()
@@ -109,7 +109,7 @@ def clean_contacts(src, good_dst, reject_dst):
 
 
 # Main program
-src = r"C:\Users\Rishitaa.Bohra\Downloads\Python Training -Interns\Python Training -Interns\03-file-handling\data\dirty_contacts.csv"
+src = BASE_DIR/ "exercises/03-file-handling/data/dirty_contacts.csv"
 
 good_dst = "output/clean_contacts.csv"
 reject_dst = "output/rejects.csv"
