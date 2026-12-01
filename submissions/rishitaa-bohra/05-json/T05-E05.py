@@ -1,8 +1,8 @@
-
 import json
 from pathlib import Path
 from collections import Counter
-
+ 
+BASE_DIR = Path(__file__).resolve().parents[3]
 
 def extract_users(response):
     if response.get("status") == "ok":
@@ -41,9 +41,7 @@ def users_table(users):
 if __name__ == "__main__":
 
     # File locations
-    DATA_DIR = Path(
-        r"C:\Users\Rishitaa.Bohra\Downloads\Python Training -Interns\Python Training -Interns\05-json\data"
-    )
+    DATA_DIR = BASE_DIR/"exercises/05-json/data"
 
     users_file = DATA_DIR / "users_api.json"
     error_file = DATA_DIR / "users_api_error.json"
