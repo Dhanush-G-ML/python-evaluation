@@ -1,7 +1,9 @@
 
 import csv
 from pathlib import Path
-
+ 
+BASE_DIR = Path(__file__).resolve().parents[3]
+ 
 
 def filter_big_orders(src, dst, min_units=10):
     count = 0
@@ -30,7 +32,7 @@ def filter_big_orders(src, dst, min_units=10):
 
 
 # Main program
-src = r"C:\Users\Rishitaa.Bohra\Downloads\Python Training -Interns\Python Training -Interns\03-file-handling\data\sales.csv"
+src = BASE_DIR/"exercises/03-file-handling/data\data\sales.csv"
 
 dst = "output/big_orders.csv"
 
