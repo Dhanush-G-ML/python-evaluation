@@ -1,6 +1,9 @@
 import csv
 from collections import defaultdict
-
+from pathlib import Path
+ 
+BASE_DIR = Path(__file__).resolve().parents[3]
+ 
 
 def read_sales(path):
     rows = []
@@ -42,7 +45,8 @@ def best_product_by_units(rows):
 
 
 def main():
-    rows = read_sales("data/sales.csv")
+    path=BASE_DIR / "exercises/03-file-handling/data/sales.csv"
+    rows = read_sales(path)
 
     revenues = revenue_by_region(rows)
 
