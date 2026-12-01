@@ -1,5 +1,7 @@
 import json
-
+from pathlib import Path
+ 
+BASE_DIR = Path(__file__).resolve().parents[3]
 
 def stock_by_warehouse(products):
     totals = {}
@@ -29,8 +31,8 @@ def out_of_stock(products):
 
     return result
 
-
-with open("data/products.json", "r") as f:
+data_path= BASE_DIR / "exercises/05-json/data/products.json"
+with open(data_path, "r") as f:
     data = json.load(f)
 
 shop = data["shop"]
