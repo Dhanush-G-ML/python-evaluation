@@ -1,5 +1,8 @@
 import csv
-
+from pathlib import Path
+ 
+BASE_DIR = Path(__file__).resolve().parents[3]
+ 
 
 def sort_employees(rows):
     return sorted(
