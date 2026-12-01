@@ -2,6 +2,7 @@ import json
 from collections import Counter, defaultdict
 from pathlib import Path
 
+BASE_DIR = Path(__file__).resolve().parents[3]
 
 def read_events(path):
     events = []
@@ -46,7 +47,8 @@ def revenue_by_user(events):
 
 
 def main():
-    events, bad_lines = read_events("data/events.jsonl")
+    data_path = BASE_DIR / "exercises/05-json/data/events.jsonl"
+    events, bad_lines = read_events(data_path)
 
     print(f"Valid events: {len(events)}")
     print(f"Bad lines: {bad_lines}")
