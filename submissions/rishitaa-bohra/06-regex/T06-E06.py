@@ -1,5 +1,8 @@
 import re
+from pathlib import Path
  
+BASE_DIR = Path(__file__).resolve().parents[3]
+
 INDIA_PATTERN = re.compile(
     r"^(?:\+91[ -]?)?(?P<part1>\d{5})[ -]?(?P<part2>\d{5})$")
  
@@ -31,7 +34,7 @@ def normalize_phone(text: str) -> str | None:
     return None
  
  
-def process_contacts(filepath: str = "data/contacts.txt") -> None:
+def process_contacts(filepath: str = str(BASE_DIR/ "exercises/06-regex/data/contacts.txt")) -> None:
     valid_records = []
     invalid_records = []
     counts = {"IN": 0, "US": 0, "invalid": 0}
