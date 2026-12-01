@@ -24,10 +24,10 @@ def sort_by_value(d):
 
 
 def main():
-    with open("C:/Users/Rishitaa.Bohra/Downloads/Python Training -Interns/Python Training -Interns/01-lists-dicts-strings/data/employees.csv", newline="") as f:
+    with open(BASE_DIR / "exercises/01-lists-dicts-strings/data/employees.csv", newline="") as f:
         employees = list(csv.DictReader(f))
 
-    with open("C:/Users/Rishitaa.Bohra/Downloads/Python Training -Interns/Python Training -Interns/01-lists-dicts-strings/data/words.txt") as f:
+    with open(BASE_DIR / "exercises/01-lists-dicts-strings/data/words.txt") as f:
         words = f.read().split()
 
     stock = {
