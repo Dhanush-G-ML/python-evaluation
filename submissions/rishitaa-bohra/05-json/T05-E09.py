@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
 
+BASE_DIR = Path(__file__).resolve().parents[3]
 
 class Optional:
     def __init__(self, schema):
@@ -10,17 +11,14 @@ class Optional:
 def validate(data, schema, path=""):
     errors = []
 
-    # Display (root) when the path is empty
     current_path = path or "(root)"
 
-    # 1. Optional schema
     if isinstance(schema, Optional):
         if data is None:
             return errors
 
         return validate(data, schema.schema, path)
 
-    # 2. Dictionary schema: value must be an object
     if isinstance(schema, dict):
         if not isinstance(data, dict):
             return [f"{current_path}: expected object, got {type(data).__name__}"]
@@ -28,7 +26,6 @@ def validate(data, schema, path=""):
         for key, subschema in schema.items():
             child_path = f"{path}.{key}" if path else key
 
-            # Missing required key
             if key not in data:
                 if not isinstance(subschema, Optional):
                     errors.append(f"{child_path}: missing")
@@ -38,12 +35,10 @@ def validate(data, schema, path=""):
 
         return errors
 
-    # 3. List schema: value must be an array
     if isinstance(schema, list):
         if not isinstance(data, list):
             return [f"{current_path}: expected array, got {type(data).__name__}"]
 
-        # A list schema must contain exactly one schema
         item_schema = schema[0]
 
         for index, item in enumerate(data):
@@ -52,9 +47,7 @@ def validate(data, schema, path=""):
 
         return errors
 
-    # 4. Python type schema
     if isinstance(schema, type):
-        # bool is a subclass of int, so handle it separately
         if schema is int:
             valid = type(data) is int
         else:
@@ -91,10 +84,7 @@ RESPONSE_SCHEMA = {
 
 
 if __name__ == "__main__":
-    file_path = Path(
-        r"C:\Users\Rishitaa.Bohra\Downloads\Python Training -Interns"
-        r"\Python Training -Interns\05-json\data\users_api.json"
-    )
+    file_path = BASE_DIR / "exercises/05-json/data/users_api.json"
 
     with file_path.open("r", encoding="utf-8") as file:
         document = json.load(file)
