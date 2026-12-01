@@ -1,4 +1,7 @@
 import csv
+from pathlib import Path
+ 
+BASE_DIR = Path(__file__).resolve().parents[3]
 
 class OrderError(Exception):
     def __init__(self, row, order_id, message):
@@ -95,7 +98,8 @@ def process_orders(path):
 
 
 def main():
-    orders, errors = process_orders("data/orders.csv")
+    data_path = BASE_DIR / "exercises/04-exception-handling/data/orders.csv"
+    orders, errors = process_orders(data_path)
 
     for error in errors:
         print(
