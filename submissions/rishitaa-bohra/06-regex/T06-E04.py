@@ -1,6 +1,9 @@
 import datetime
 import re
+from pathlib import Path
  
+BASE_DIR = Path(__file__).resolve().parents[3]
+
 MONTHS = {
     "Jan": 1, "Feb": 2, "Mar": 3, "Apr": 4,
     "May": 5, "Jun": 6, "Jul": 7, "Aug": 8,
@@ -40,8 +43,8 @@ def main() -> None:
         "invalid date": 0,
         "unrecognised format": 0,
     }
- 
-    with open("data/dates.txt", "r", encoding="utf-8") as file:
+    data_path = BASE_DIR / "exercises/06-regex/data/dates.txt"
+    with open(data_path, "r", encoding="utf-8") as file:
         for line in file:
             raw_text = line.rstrip("\r\n")
             try:
