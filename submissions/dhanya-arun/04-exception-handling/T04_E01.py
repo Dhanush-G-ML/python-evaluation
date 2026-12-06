@@ -7,3 +7,26 @@
 # - Anything else wrong (not numbers, or not exactly two items): `Invalid input: expected two numbers`.
 #
 # Use `try`, specific `except` clauses and `else`; do not use a bare `except:`. Print the message for every line.
+
+def divide_line(line):
+    try:
+        a, b= map(float, line.split())
+
+        if b==0:
+            return "Cannot divide by 0"
+
+        result = a/b
+        return f"{a:g}/{b:g} = {result:g}"
+
+    except:
+        return "Invalid Input: Expected two numbers"
+
+print("Enter two numbers")
+
+while True:
+    try:
+        line= input()
+        print(divide_line(line))
+
+    except OSError:
+        break
