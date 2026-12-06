@@ -1,9 +1,77 @@
-# T03-E10 - Challenge: rotating log file
-#
-# Write a class `RotatingLog(path, max_lines=10, backups=3)` with a method `write(line)`:
-#
-# - Each call appends `line` plus a newline to the log file `path`.
-# - Before writing, if the file already holds `max_lines` lines, rotate: the current file becomes `<name>.1`, the old `.1` becomes `.2`, and so on. A file that would become `.<backups + 1>` is deleted. Then start a fresh log file.
-# - When the object is created for an existing file, it must continue counting from the lines already there.
-#
-# Main program: empty the folder `output/rotation`, create `RotatingLog("output/rotation/app.log", max_lines=10, backups=3)`, write 45 lines `event 01` to `event 45`, then print for each file in the folder (sorted by name): the name (left-aligned width 10), the number of lines, the first line and the last line, in the format shown.
+from pathlib import Path
+import shutil
+
+
+class RotatingLog:
+    def __init__(self, path, max_lines=10, backups=3):
+        self.path = Path(path)
+        self.max_lines = max_lines
+        self.backups = backups
+
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+
+        if self.path.exists():
+            with self.path.open("r", encoding="utf-8") as f:
+                self.line_count = sum(1 for _ in f)
+        else:
+            self.line_count = 0
+
+    def rotate(self):
+        oldest = Path(f"{self.path}.{self.backups}")
+        if oldest.exists():
+            oldest.unlink()
+
+        for i in range(self.backups - 1, 0, -1):
+            src = Path(f"{self.path}.{i}")
+            dst = Path(f"{self.path}.{i + 1}")
+            if src.exists():
+                src.rename(dst)
+
+        if self.path.exists():
+            self.path.rename(f"{self.path}.1")
+
+        self.line_count = 0
+
+    def write(self, line):
+        if self.line_count >= self.max_lines:
+            self.rotate()
+
+        with self.path.open("a", encoding="utf-8") as f:
+            f.write(line + "\n")
+
+        self.line_count += 1
+
+
+def main():
+    folder = Path("output/rotation")
+
+    if folder.exists():
+        shutil.rmtree(folder)
+
+    folder.mkdir(parents=True, exist_ok=True)
+
+    log = RotatingLog(
+        "output/rotation/app.log",
+        max_lines=10,
+        backups=3
+    )
+
+    for i in range(1, 46):
+        log.write(f"event {i:02d}")
+
+    for path in sorted(folder.iterdir(), key=lambda p: p.name):
+        if not path.is_file():
+            continue
+
+        lines = path.read_text(encoding="utf-8").splitlines()
+
+        print(
+            f"{path.name:<10} "
+            f"lines={len(lines):>2} "
+            f"first={lines[0]} "
+            f"last={lines[-1]}"
+        )
+
+
+if __name__ == "__main__":
+    main()

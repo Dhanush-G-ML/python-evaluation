@@ -1,3 +1,41 @@
-# T03-E01 - Read a text file and count
-#
-# Open `data/notes.txt` with a `with` statement and `encoding="utf-8"`. Print the first 5 lines, each preceded by its line number (right-aligned in width 3, then a colon and a space). Then write `file_stats(path)` that returns a dictionary with `lines`, `words`, `characters` (not counting the line ending) and `blank` (lines that are empty or only spaces), and print the four values.
+from pathlib import Path
+ 
+BASE_DIR = Path(__file__).resolve().parents[3]
+path = BASE_DIR / "exercises/03-file-handling/data/notes.txt"
+
+def file_stats(path):
+    with open(path, "r", encoding= "utf-8") as file:
+        lines = file.readlines()
+
+    print("First 5 lines:")
+    for i,line in enumerate(lines[:5], start=1):
+        print(i, line.strip())
+
+    total_lines= len(lines)
+    total_words=0
+    total_chars=0
+    blank_lines=0
+
+    for line in lines:
+        text = line.rstrip('\r\n')
+
+        total_words = total_words+ len(text.split())
+        total_chars = total_chars+ len(text)
+
+        if text.strip() == "":
+            blank_lines = blank_lines+1
+        
+    return {
+        "lines": total_lines,
+        "words": total_words,
+        "chars": total_chars,
+        "blank": blank_lines
+    }
+
+stats= file_stats(path)
+
+print("\nFile Statistics:")
+print("Lines:", stats["lines"])
+print("Words:", stats["words"])
+print("Characters:", stats["chars"])
+print("Blank lines:", stats["blank"])
