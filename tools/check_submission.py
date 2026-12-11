@@ -42,16 +42,17 @@ def main():
     if not topics and args.author.casefold() == args.owner.casefold():
         print("Repository owner maintenance PR.")
         return 0
-    if len(topics) != 1:
-        parser.error("Change files in exactly one existing submission topic folder.")
+    if not topics:
+        parser.error("Change files in at least one existing submission topic folder.")
+    if len({mentee for mentee, _ in topics}) != 1:
+        parser.error("Keep this pull request within one mentee's submission folder.")
 
-    mentee, topic = topics.pop()
-    directory = f"submissions/{mentee}/{topic}/"
-    outside = [file for file in files if not file.startswith(directory)]
+    directories = tuple(f"submissions/{mentee}/{topic}/" for mentee, topic in sorted(topics))
+    outside = [file for file in files if not file.startswith(directories)]
     if outside:
         for file in outside:
-            print(f"Outside your topic folder: {file!r}", file=sys.stderr)
-        parser.error(f"Keep this pull request within {directory}")
+            print(f"Outside existing submission topic folders: {file!r}", file=sys.stderr)
+        parser.error("Keep this pull request within your existing topic folders.")
 
     python_files = git("diff", "--name-only", "--no-renames", "--diff-filter=ACMT",
                        "-z", f"{base}...{head}", "--", "*.py")
@@ -64,7 +65,7 @@ def main():
             failed = True
     if failed:
         return 1
-    print(f"Submission checks passed for {directory} on branch {args.branch!r}.")
+    print(f"Submission checks passed for {', '.join(directories)} on branch {args.branch!r}.")
     return 0
 
 
